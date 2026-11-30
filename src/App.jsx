@@ -80,7 +80,7 @@ import { ShortcutsOverlay } from "./components/shortcuts-overlay.jsx";
 import { CommandPalette } from "./components/command-palette.jsx";
 import { OnboardingHint } from "./components/onboarding-hint.jsx";
 import { LowPowerNotice } from "./components/low-power-notice.jsx";
-import { track, trackClientError } from "./components/analytics.jsx";
+import { countPluginInsert, track, trackClientError } from "./components/analytics.jsx";
 import { BrandPage } from "./components/brand-page.jsx";
 import { DocsPage } from "./components/docs-page.jsx";
 import { ChangelogPage } from "./components/changelog-page.jsx";
@@ -1148,6 +1148,7 @@ const App = () => {
       },
       "*",
     );
+    countPluginInsert();
   };
 
   // A color variable from the Figma file, clicked in the plugin shell.
@@ -2073,11 +2074,13 @@ const App = () => {
         {isMobileSheet && (
           <button
             type="button"
-            className="panel-icon-button panel-icon-button--primary top-bar-export"
+            className={`panel-icon-button panel-icon-button--primary top-bar-export${isFigmaPlugin ? " top-bar-export--insert" : ""}`}
             onClick={() => openExportModal("button")}
             aria-label={isFigmaPlugin ? "Insert into Figma" : "Open export dialog"}
           >
-            <Download size={16} />
+            {/* In Figma a download icon reads as saving a file; the word
+                says the design lands on the canvas. */}
+            {isFigmaPlugin ? "Insert" : <Download size={16} />}
           </button>
         )}
       </div>
@@ -2383,7 +2386,7 @@ const App = () => {
       />
 
       <ShortcutsOverlay open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
-      <AboutOverlay open={aboutOpen} onClose={() => setAboutOpen(false)} />
+      <AboutOverlay open={aboutOpen} onClose={() => setAboutOpen(false)} figmaPlugin={isFigmaPlugin} />
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}

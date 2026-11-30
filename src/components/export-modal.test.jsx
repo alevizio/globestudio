@@ -55,6 +55,8 @@ const stubWindowWidth = (initial) => {
 
 // A type's name in the side list, without the caption under it.
 const tabName = (tab) => tab.querySelector(".export-modal-nav-name").textContent;
+// Inside the Figma plugin the dialog inserts, and its list says so.
+const pluginTabNames = () => within(screen.getByRole("tablist", { name: "Insert type" })).getAllByRole("tab").map(tabName);
 
 const renderModal = (props = {}) =>
   render(
@@ -80,6 +82,25 @@ describe("ExportModal", () => {
     expect(screen.getByText("Aspect")).toBeTruthy();
     expect(screen.getByText("Quality")).toBeTruthy();
     expect(screen.getByLabelText("Export width")).toBeTruthy();
+  });
+
+  // The picked pill was only a color before, which a screen reader can't hear.
+  it("names each row of pills and says which pill is picked", () => {
+    renderModal();
+    const pressed = (group) =>
+      within(screen.getByRole("group", { name: group }))
+        .getAllByRole("button")
+        .filter((pill) => pill.getAttribute("aria-pressed") === "true")
+        .map((pill) => pill.textContent);
+    expect(pressed("Aspect")).toEqual(["Original"]);
+    expect(pressed("Quality")).toEqual(["Standard"]);
+    fireEvent.click(screen.getByRole("button", { name: "High" }));
+    expect(pressed("Quality")).toEqual(["High"]);
+
+    fireEvent.click(screen.getByRole("tab", { name: "Video" }));
+    expect(pressed("Duration (s)")).toEqual(["5s"]);
+    fireEvent.click(screen.getByRole("button", { name: "8s" }));
+    expect(pressed("Duration (s)")).toEqual(["8s"]);
   });
 
   it("hides Aspect, Quality and size controls on the Video tab, where they do nothing", () => {
@@ -386,12 +407,29 @@ describe("ExportModal", () => {
         expect(screen.getByRole("tab", { name: "SVG" }).getAttribute("aria-selected")).toBe("true");
       });
 
-      it("lists only Image and SVG inside the Figma plugin, list first too", () => {
+      // Inserting an image is what the plugin is for, so it skips the list:
+      // two taps from the canvas instead of three. SVG is behind Back.
+      it("opens on Image inside the Figma plugin, titled Insert, with only Image and SVG behind Back", () => {
         stubWindowWidth(400);
-        renderModal({ figmaPlugin: true });
-        expect(within(list()).getAllByRole("tab").map(tabName)).toEqual(["Image", "SVG"]);
-        fireEvent.click(screen.getByRole("tab", { name: "Image" }));
+        const props = { figmaPlugin: true, onClose: vi.fn(), canvasWidth: 1200, canvasHeight: 800, exportPng: vi.fn() };
+        const { rerender } = render(<ExportModal open {...props} />);
+        expect(screen.getByRole("dialog", { name: "Insert" })).toBeTruthy();
+        expect(screen.getByRole("tabpanel", { name: "Image" })).toBeTruthy();
+        expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Image");
         expect(screen.getByRole("button", { name: "Insert into Figma" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Close insert dialog" })).toBeTruthy();
+
+        fireEvent.click(screen.getByRole("button", { name: "Back to Insert" }));
+        expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Insert");
+        const types = screen.getByRole("tablist", { name: "Insert type" });
+        expect(within(types).getAllByRole("tab").map(tabName)).toEqual(["Image", "SVG"]);
+        fireEvent.click(screen.getByRole("tab", { name: "SVG" }));
+        expect(screen.getByRole("button", { name: "Insert vectors into Figma" })).toBeTruthy();
+
+        // The next opening goes straight to Image again.
+        rerender(<ExportModal open={false} {...props} />);
+        rerender(<ExportModal open {...props} />);
+        expect(screen.getByRole("tabpanel", { name: "Image" })).toBeTruthy();
       });
     });
   });
@@ -610,7 +648,7 @@ describe("ExportModal", () => {
 
     it("is left out inside the Figma plugin, which still shows only Image and SVG", () => {
       renderModal({ figmaPlugin: true });
-      expect(tabNames()).toEqual(["Image", "SVG"]);
+      expect(pluginTabNames()).toEqual(["Image", "SVG"]);
     });
 
     it("stays in a phone's list, which has room for every type", () => {
@@ -751,7 +789,7 @@ describe("ExportModal", () => {
 
     it("is left out inside the Figma plugin, like Share", () => {
       renderModal({ figmaPlugin: true });
-      expect(tabNames()).toEqual(["Image", "SVG"]);
+      expect(pluginTabNames()).toEqual(["Image", "SVG"]);
     });
 
     it("loads the block with the connection first, then Copy for AI", async () => {
@@ -964,7 +1002,7 @@ describe("ExportModal", () => {
 
     it("is left out inside the Figma plugin", () => {
       renderModal({ figmaPlugin: true });
-      expect(tabNames()).toEqual(["Image", "SVG"]);
+      expect(pluginTabNames()).toEqual(["Image", "SVG"]);
     });
 
     it("stays in a phone's list, like the Figma tab", () => {

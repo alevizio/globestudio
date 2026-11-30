@@ -44,17 +44,23 @@ test.describe("studio inside the Figma plugin", () => {
     await expect(page.locator("canvas").first()).toBeVisible();
   });
 
-  test("offers Image and SVG only, and inserts a square PNG", async ({ page }) => {
+  test("Insert opens straight on Image, inserts a square PNG, and lists only Image and SVG", async ({ page }) => {
     await expect(page.getByRole("navigation", { name: "Site links" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Report a bug" })).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Insert into Figma" }).click();
-    const dialog = page.getByRole("dialog");
-    // The plugin's 400px window opens on the list, as a phone does.
-    await expect(dialog.getByRole("tablist", { name: "Export type" }).locator(".export-modal-nav-name")).toHaveText(["Image", "SVG"]);
-    await expect(dialog.getByRole("tabpanel")).toHaveCount(0);
+    // A word, not a download icon: in Figma the design lands on the canvas.
+    const insert = page.getByRole("button", { name: "Insert into Figma" });
+    await expect(insert).toHaveText("Insert");
+    await insert.click();
+    const dialog = page.getByRole("dialog", { name: "Insert" });
+    await expect(dialog.getByRole("tabpanel", { name: "Image" })).toBeVisible();
+    await expect(dialog.getByRole("group", { name: "Aspect" }).getByRole("button", { name: "1:1" })).toHaveAttribute("aria-pressed", "true");
+    await expectNoSeriousAxeViolations(page);
 
+    await dialog.getByRole("button", { name: "Back to Insert" }).click();
+    await expect(dialog.getByRole("tablist", { name: "Insert type" }).locator(".export-modal-nav-name")).toHaveText(["Image", "SVG"]);
     await dialog.getByRole("tab", { name: "Image" }).click();
+
     await dialog.getByRole("button", { name: "Insert into Figma" }).click();
     await expect.poll(() => page.evaluate(() => window.__inserts.length), { timeout: 60_000 }).toBe(1);
     const [png] = await page.evaluate(() => window.__inserts);
@@ -62,9 +68,24 @@ test.describe("studio inside the Figma plugin", () => {
     expect(png.width).toBe(png.height);
   });
 
+  test("About opens its links outside the plugin and asks for a like on Figma Community", async ({ page }) => {
+    await page.getByRole("button", { name: "All options", expanded: false }).click();
+    await page.getByRole("button", { name: "About Globestudio" }).click();
+    const about = page.getByRole("dialog", { name: "About" });
+    await expect(about.getByRole("link", { name: "Like it? Leave a like on Figma Community" })).toHaveAttribute(
+      "href",
+      "https://www.figma.com/community/plugin/1641603648370488902/globestudio",
+    );
+    // A site page opening in the plugin's window would replace the studio.
+    await expect(about.getByRole("link", { name: "Gallery" })).toHaveAttribute("target", "_blank");
+    await expect(about.locator("a:not([target=_blank])")).toHaveCount(0);
+    await expectNoSeriousAxeViolations(page);
+  });
+
   test("inserts editable vectors from the SVG tab", async ({ page }) => {
     await page.getByRole("button", { name: "Insert into Figma" }).click();
     const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Back to Insert" }).click();
     await dialog.getByRole("tab", { name: "SVG" }).click();
     await dialog.getByRole("button", { name: "Insert vectors into Figma" }).click();
     await expect.poll(() => page.evaluate(() => window.__inserts.length), { timeout: 60_000 }).toBe(1);
@@ -167,7 +188,6 @@ test.describe("pasting a share link into the Figma plugin", () => {
     await paste(page, shareLink({ selection: "country:BRA" }, "/looks/risograph"));
     await expect.poll(() => toasts(page)).toEqual(["⌘VLoaded the design from your link"]);
     await page.getByRole("button", { name: "Insert into Figma" }).click();
-    await page.getByRole("dialog").getByRole("tab", { name: "Image" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Insert into Figma" }).click();
     await expect.poll(() => page.evaluate(() => window.__inserts), { timeout: 60_000 }).toEqual(["Globestudio · Risograph"]);
   });

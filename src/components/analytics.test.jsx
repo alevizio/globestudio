@@ -1,10 +1,10 @@
 // @vitest-environment-options {"url": "https://globestudio.app/"}
 // (analytics is off on localhost, jsdom's default host)
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { inject, track as vercelTrack } from "@vercel/analytics";
 import { isReloadingForStaleChunk } from "../utils/preload-recovery.js";
 import { render } from "@testing-library/react";
-import { Analytics, track, trackClientError } from "./analytics.jsx";
+import { Analytics, countPluginInsert, track, trackClientError } from "./analytics.jsx";
 
 // inject() stands up the window.va queue like the real one does.
 vi.mock("@vercel/analytics", () => ({
@@ -88,5 +88,52 @@ describe("trackClientError", () => {
     await settle();
     expect(inject).not.toHaveBeenCalled();
     expect(vercelTrack).not.toHaveBeenCalled();
+  });
+});
+
+// The Figma plugin loads no analytics; it counts inserts with one empty
+// request each (api/plugin-insert.js), as /privacy says.
+describe("countPluginInsert", () => {
+  let beacon;
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.removeItem("gs_optout");
+    window.history.replaceState(null, "", "/?plugin=figma&cb=1");
+    beacon = vi.fn(() => true);
+    Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: beacon });
+  });
+  afterEach(() => {
+    delete navigator.sendBeacon;
+    delete navigator.doNotTrack;
+    delete navigator.globalPrivacyControl;
+    vi.restoreAllMocks();
+  });
+
+  it("sends one empty request to /api/plugin-insert, and loads no analytics", async () => {
+    countPluginInsert();
+    expect(beacon).toHaveBeenCalledTimes(1);
+    expect(beacon).toHaveBeenCalledWith("/api/plugin-insert");
+    await settle();
+    expect(inject).not.toHaveBeenCalled();
+    expect(vercelTrack).not.toHaveBeenCalled();
+  });
+
+  it("sends nothing with Do Not Track, Global Privacy Control or the opt-out key", () => {
+    for (const [signal, value] of [["doNotTrack", "1"], ["globalPrivacyControl", true]]) {
+      Object.defineProperty(navigator, signal, { configurable: true, value });
+      countPluginInsert();
+      delete navigator[signal];
+    }
+    window.localStorage.setItem("gs_optout", "true");
+    countPluginInsert();
+    expect(beacon).not.toHaveBeenCalled();
+  });
+
+  it("still counts when the plugin's frame can't read storage, which holds no opt-out then", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("blocked", "SecurityError");
+    });
+    countPluginInsert();
+    expect(beacon).toHaveBeenCalledTimes(1);
   });
 });

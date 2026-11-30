@@ -109,7 +109,7 @@ const exportTypes = ({ hasVideo, mp4Supported, figmaPlugin }) =>
     !figmaPlugin && { id: "skill", label: "Skill", caption: "Teach your coding agent" },
   ].filter(Boolean);
 
-const Tabs = ({ tabs, tab, onSelect, onOpen, tabRefs, idFor, panelId, hidden }) => {
+const Tabs = ({ tabs, tab, onSelect, onOpen, tabRefs, idFor, panelId, hidden, label }) => {
   // ARIA tablist convention for a vertical list: ArrowUp/Down move the
   // selection, Home/End jump to the ends. We wrap around so power users can
   // hold the arrow key. Focus goes with the selection, so the ring and the
@@ -134,7 +134,7 @@ const Tabs = ({ tabs, tab, onSelect, onOpen, tabRefs, idFor, panelId, hidden }) 
     <div
       className="export-modal-nav"
       role="tablist"
-      aria-label="Export type"
+      aria-label={label}
       aria-orientation="vertical"
       onKeyDown={onKeyDown}
       hidden={hidden}
@@ -165,26 +165,32 @@ const Tabs = ({ tabs, tab, onSelect, onOpen, tabRefs, idFor, panelId, hidden }) 
   );
 };
 
-const PillRow = ({ label, options, value, onChange, getKey = (o) => o.id, getLabel = (o) => o.label }) => (
-  <div className="export-modal-field">
-    <label className="export-modal-label">{label}</label>
-    <div className="export-modal-pills">
-      {options.map((option) => {
-        const key = getKey(option);
-        return (
-          <button
-            key={key}
-            type="button"
-            className={`export-modal-pill ${value === key ? "is-active" : ""}`}
-            onClick={() => onChange(key)}
-          >
-            {getLabel(option)}
-          </button>
-        );
-      })}
+// A row of pills names its group, and each pill says whether it's the one
+// picked, so a screen reader hears "Quality, group, Standard, pressed".
+const PillRow = ({ label, options, value, onChange, getKey = (o) => o.id, getLabel = (o) => o.label }) => {
+  const labelId = useId();
+  return (
+    <div className="export-modal-field">
+      <span id={labelId} className="export-modal-label">{label}</span>
+      <div className="export-modal-pills" role="group" aria-labelledby={labelId}>
+        {options.map((option) => {
+          const key = getKey(option);
+          return (
+            <button
+              key={key}
+              type="button"
+              className={`export-modal-pill ${value === key ? "is-active" : ""}`}
+              aria-pressed={value === key}
+              onClick={() => onChange(key)}
+            >
+              {getLabel(option)}
+            </button>
+          );
+        })}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const DimensionInputs = ({ width, height, onWidth, onHeight }) => (
   <div className="export-modal-dimensions">
@@ -271,11 +277,20 @@ export const ExportModal = ({
   const idFor = (id) => `${navId}-${id}`;
   const panelId = `${navId}-panel`;
   const [aspect, setAspect] = useState(initialAspect);
-  // In the Figma plugin each opening starts from the crop that fits the
-  // current view (square globe, wide flat map).
-  useEffect(() => {
-    if (open && figmaPlugin) setAspect(initialAspect);
-  }, [open, figmaPlugin, initialAspect]);
+  // In the Figma plugin the dialog inserts rather than saves, and each
+  // opening goes straight to Image, at the crop that fits the current view
+  // (square globe, wide flat map). Back shows the list, where SVG is. Set
+  // while rendering the opening, so the list never shows for a frame first.
+  const title = figmaPlugin ? "Insert" : "Export";
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open && figmaPlugin) {
+      setAspect(initialAspect);
+      setTab("image");
+      setDrilled(true);
+    }
+  }
   const [quality, setQuality] = useState("standard");
   const [glbDots, setGlbDots] = useState("merged");
   // null while the size is on its way, false when the estimate failed.
@@ -505,7 +520,7 @@ export const ExportModal = ({
         className="export-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Export"
+        aria-label={title}
         tabIndex={-1}
         ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
@@ -513,20 +528,20 @@ export const ExportModal = ({
         <header className="export-modal-header">
           {listFirst && drilled ? (
             <div className="export-modal-heading">
-              <button type="button" className="export-modal-back" onClick={backToList} aria-label="Back to Export">
+              <button type="button" className="export-modal-back" onClick={backToList} aria-label={`Back to ${title}`}>
                 <ChevronRight size={18} aria-hidden="true" />
-                <span>Export</span>
+                <span>{title}</span>
               </button>
               <h2 className="export-modal-title">{types.find((type) => type.id === tab)?.label}</h2>
             </div>
           ) : (
-            <h2 className="export-modal-title">Export</h2>
+            <h2 className="export-modal-title">{title}</h2>
           )}
           <button
             type="button"
             className="export-modal-close"
             onClick={onClose}
-            aria-label="Close export dialog"
+            aria-label={`Close ${title.toLowerCase()} dialog`}
           >
             <X size={18} />
           </button>
@@ -544,6 +559,7 @@ export const ExportModal = ({
           idFor={idFor}
           panelId={showPanel ? panelId : null}
           hidden={!showList}
+          label={`${title} type`}
         />
 
         {showPanel && (
@@ -618,21 +634,14 @@ export const ExportModal = ({
                   value={fps}
                   onChange={setFps}
                 />
-                <div className="export-modal-field">
-                  <label className="export-modal-label" htmlFor="export-duration">Duration (s)</label>
-                  <div className="export-modal-pills">
-                    {DURATION_OPTIONS.map((seconds) => (
-                      <button
-                        key={seconds}
-                        type="button"
-                        className={`export-modal-pill ${videoSeconds === seconds ? "is-active" : ""}`}
-                        onClick={() => setVideoSeconds(seconds)}
-                      >
-                        {seconds}s
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <PillRow
+                  label="Duration (s)"
+                  options={DURATION_OPTIONS}
+                  value={videoSeconds}
+                  onChange={setVideoSeconds}
+                  getKey={(seconds) => seconds}
+                  getLabel={(seconds) => `${seconds}s`}
+                />
               </div>
             </>
           )}

@@ -8,8 +8,14 @@ import { DottedGlobe, Github, Instagram, Twitter, X } from "./icons.jsx";
 // app itself is the demo; this is a thumbnail-sized "what + who" so
 // curious visitors have a path to the source and to me.
 
-export const AboutOverlay = ({ open, onClose }) => {
+// The plugin's page on Figma Community, where a like helps it get found.
+export const FIGMA_COMMUNITY_URL = "https://www.figma.com/community/plugin/1641603648370488902/globestudio";
+
+export const AboutOverlay = ({ open, onClose, figmaPlugin = false }) => {
   const dialogRef = useRef(null);
+  // Inside the Figma plugin the studio is the plugin's whole window, so a
+  // site link opens in a new window instead of replacing the studio.
+  const away = figmaPlugin ? { target: "_blank", rel: "noreferrer noopener" } : {};
   useModalA11y({
     open,
     onClose,
@@ -61,36 +67,42 @@ export const AboutOverlay = ({ open, onClose }) => {
             <p className="about-section-text">
               Built with React and Three.js. Open source under the MIT license.
             </p>
+            {figmaPlugin && (
+              <a className="about-link about-link--like" href={FIGMA_COMMUNITY_URL} {...away}>
+                <span aria-hidden="true">♥</span>
+                <span>Like it? Leave a like on Figma Community</span>
+              </a>
+            )}
             <div className="about-section-links">
-              <a className="about-link" href="/gallery">
+              <a className="about-link" href="/gallery" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Gallery</span>
               </a>
-              <a className="about-link" href="/docs">
+              <a className="about-link" href="/docs" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Docs</span>
               </a>
-              <a className="about-link" href="/integrations">
+              <a className="about-link" href="/integrations" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Integrations</span>
               </a>
-              <a className="about-link" href="/examples">
+              <a className="about-link" href="/examples" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Examples</span>
               </a>
-              <a className="about-link" href="/changelog">
+              <a className="about-link" href="/changelog" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Changelog</span>
               </a>
-              <a className="about-link" href="/brand">
+              <a className="about-link" href="/brand" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Press kit</span>
               </a>
-              <a className="about-link" href="/privacy">
+              <a className="about-link" href="/privacy" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Privacy</span>
               </a>
-              <a className="about-link" href="/terms">
+              <a className="about-link" href="/terms" {...away}>
                 <span aria-hidden="true">→</span>
                 <span>Terms</span>
               </a>

@@ -4615,6 +4615,13 @@ body:has(.embed-plugin-pickers) .searchable-select-popover {
   margin-top: 8px;
 }
 
+/* The Figma plugin's ask for a like: one full-width row above the links.
+   Two classes, since .about-link's inline-flex comes later in the file. */
+.about-link.about-link--like {
+  display: flex;
+  margin-top: 8px;
+}
+
 .about-link {
   display: inline-flex;
   align-items: center;
@@ -8499,6 +8506,17 @@ input[type="range"]:active::-moz-range-thumb {
 
   .top-bar-export {
     flex: none;
+  }
+
+  /* The Figma plugin's Insert is a word, not an icon, so it takes the
+     width the word needs, in the type of the Flat and Globe buttons
+     beside it. Two classes, to win over the 44px icon size below. */
+  .top-bar .top-bar-export--insert {
+    width: auto;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 780;
+    white-space: nowrap;
   }
 
   /* Perf HUD lives in the top-right corner on desktop. On mobile that

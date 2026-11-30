@@ -101,9 +101,18 @@ export const PrivacyPage = () => {
           </a>{" "}
           for Core Web Vitals (LCP, INP, CLS) so we can keep the canvas
           fast. Unless you opt out (see below), both load on every
-          globestudio.app page except the <code>/embed</code> view, so a
-          globe embedded on another site or in the Figma plugin loads
-          neither.
+          globestudio.app page except the <code>/embed</code> view and the
+          Figma plugin, so a globe embedded on another site or in Figma
+          loads neither.
+        </p>
+        <p>
+          The Figma plugin sends one thing instead: each time you insert a
+          design into a Figma file, it sends an empty request to{" "}
+          <code>/api/plugin-insert</code>, so we can count inserts. The
+          request carries no design, no file contents and no account, and
+          we store nothing from it beyond Vercel's count of requests. Do
+          Not Track, Global Privacy Control and the opt-out key below stop
+          it.
         </p>
       </section>
 

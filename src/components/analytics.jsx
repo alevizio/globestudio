@@ -79,6 +79,28 @@ export const track = (name, properties) => {
     .catch(() => {});
 };
 
+// The Figma plugin loads no analytics (see isOptedOut). It sends one empty
+// request per insert instead, counted by route in Vercel's request metrics
+// (api/plugin-insert.js), so we know how many designs land in Figma files.
+// Do Not Track, Global Privacy Control and the gs_optout key stop it. Storage
+// the plugin's frame can't read isn't an opt-out here: the request carries
+// nothing to protect.
+export const countPluginInsert = () => {
+  if (typeof window === "undefined" || typeof navigator.sendBeacon !== "function") return;
+  if (["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) return;
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+  try {
+    if (window.localStorage?.getItem(OPT_OUT_KEY) === "true") return;
+  } catch {
+    // Unreadable storage holds no opt-out to honor.
+  }
+  try {
+    navigator.sendBeacon("/api/plugin-insert");
+  } catch {
+    // A count is never worth an error.
+  }
+};
+
 // Client errors (a render crash an ErrorBoundary caught, a lost WebGL
 // context, a failed export) as a custom event, so launch-week failures
 // aren't invisible.
