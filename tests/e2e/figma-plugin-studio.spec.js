@@ -55,7 +55,6 @@ test.describe("studio inside the Figma plugin", () => {
     const dialog = page.getByRole("dialog", { name: "Insert" });
     await expect(dialog.getByRole("tabpanel", { name: "Image" })).toBeVisible();
     await expect(dialog.getByRole("group", { name: "Aspect" }).getByRole("button", { name: "1:1" })).toHaveAttribute("aria-pressed", "true");
-    await expectNoSeriousAxeViolations(page);
 
     await dialog.getByRole("button", { name: "Back to Insert" }).click();
     await expect(dialog.getByRole("tablist", { name: "Insert type" }).locator(".export-modal-nav-name")).toHaveText(["Image", "SVG"]);
@@ -66,6 +65,9 @@ test.describe("studio inside the Figma plugin", () => {
     const [png] = await page.evaluate(() => window.__inserts);
     expect(png.bytes).toBeGreaterThan(1000);
     expect(png.width).toBe(png.height);
+    // The scan comes after the insert: run before it, it held the CPU the
+    // capture needed, and on CI's software GL the insert passed the 60 s wait.
+    await expectNoSeriousAxeViolations(page);
   });
 
   test("About opens its links outside the plugin and asks for a like on Figma Community", async ({ page }) => {
