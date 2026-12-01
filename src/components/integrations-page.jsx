@@ -189,6 +189,9 @@ const INTEGRATIONS = [
       { href: "https://claude.ai/directory/connectors/globestudio", label: "Open in Claude's connector directory" },
       { href: "https://chatgpt.com/plugins/plugin_asdk_app_6ac545c64d148191b3a72b4a5c5dd293", label: "Open in ChatGPT" },
       { href: "https://www.npmjs.com/package/@globestudio/mcp", label: "View on npm" },
+      // Followed on purpose: Serverdex keeps the claimed listing live while
+      // globestudio.app links to it without nofollow.
+      { href: "https://serverdex.io/server/io-github-alevizio-globestudio", label: "View on Serverdex" },
     ],
   },
   {

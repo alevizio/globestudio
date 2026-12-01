@@ -57,7 +57,7 @@ describe("IntegrationsPage", () => {
     expect(within(block).getByRole("status").textContent).toBe("Copied");
   });
 
-  it("links Claude's connector directory first on the MCP card, then ChatGPT, then npm", () => {
+  it("links Claude's connector directory first on the MCP card, then ChatGPT, npm and Serverdex", () => {
     render(<IntegrationsPage />);
     const mcp = card("AI agents / MCP");
     const links = cardLinks(mcp).map((link) => [link.textContent, link.getAttribute("href"), link.getAttribute("target")]);
@@ -65,7 +65,10 @@ describe("IntegrationsPage", () => {
       ["Open in Claude's connector directory →", "https://claude.ai/directory/connectors/globestudio", "_blank"],
       ["Open in ChatGPT →", "https://chatgpt.com/plugins/plugin_asdk_app_6ac545c64d148191b3a72b4a5c5dd293", "_blank"],
       ["View on npm →", "https://www.npmjs.com/package/@globestudio/mcp", "_blank"],
+      ["View on Serverdex →", "https://serverdex.io/server/io-github-alevizio-globestudio", "_blank"],
     ]);
+    // The claimed Serverdex listing stays live only while this link is followed.
+    expect(cardLinks(mcp).at(-1).getAttribute("rel")).not.toMatch(/nofollow/);
     // The blurb gives the directory first and the custom connector as the fallback.
     expect(
       within(mcp).getByText(
