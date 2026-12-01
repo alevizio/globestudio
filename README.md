@@ -328,6 +328,14 @@ start with:
 - [`shader-presets-showcase`](./examples/shader-presets-showcase): all 21
   looks in one auto-fit grid, handy for picking one.
 
+### Made with Globestudio
+
+Projects that use Globestudio and said yes to being listed here:
+
+- [FeexSystems: Living Intelligence World](https://feexsystems.codes)
+  ([source](https://github.com/FeexSystems/FeexSystems-Living-Intelligence-World)),
+  built with `@globestudio/react`.
+
 Share what you make in [Show and tell](https://github.com/alevizio/globestudio/discussions/categories/show-and-tell).
 
 ## Documentation
