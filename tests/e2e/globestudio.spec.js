@@ -1386,6 +1386,10 @@ test.describe("MCP tab", () => {
     await expect(copyCommand).toBeFocused();
     await expect(copyCommand).toHaveCSS("outline-style", "solid");
 
+    // ArrowRight slid the pill from Cursor back to Claude, under ChatGPT and
+    // Codex, for 320 ms; axe reads colors as drawn, so wait for it to rest.
+    const clients = dialog.getByRole("tablist", { name: "Connect your agent" });
+    await expect.poll(() => clients.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
     await expectNoSeriousAxeViolations(page);
   });
 
