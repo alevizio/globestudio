@@ -16,6 +16,49 @@ import { SectionHeading } from "./ui/section-heading.jsx";
 
 const ENTRIES = [
   {
+    label: "Insert in Figma",
+    date: "30 November 2026",
+    items: [
+      "Inside the Figma plugin the top button reads Insert and opens straight on Image, so a design lands on the canvas in two taps",
+      "The plugin's About panel opens site links in a new window instead of replacing the studio, and asks for a like on Figma Community",
+      "The Export dialog's pills tell screen readers which aspect, quality, frame rate and length is picked",
+    ],
+  },
+  {
+    label: "Globe recovery and MCP 2026",
+    date: "20 November 2026",
+    items: [
+      "When the browser drops the globe's WebGL context, the globe comes back by itself with your design, where it used to show an error card",
+      "If the browser has turned WebGL off for the site, the fallback page says to quit and reopen the browser",
+      "The MCP server answers clients on the newest MCP version, like Claude, Copilot CLI and VS Code, on their first request, and @globestudio/mcp 0.3.0 is on npm",
+      "Security updates for the MCP server and the build tools",
+    ],
+  },
+  {
+    label: "ChatGPT plugin and New Zealand",
+    date: "22 October 2026",
+    items: [
+      "Globestudio is a ChatGPT plugin: Open in ChatGPT on the MCP tab or /integrations, then Install plugin",
+      "The world map goes all the way round, so New Zealand, Fiji, Tonga and Samoa show on the flat map and the globe",
+    ],
+  },
+  {
+    label: "Globe and Map switch for embeds",
+    date: "18 October 2026",
+    items: [
+      "Embeds can show the studio's Globe and Map switch: turn it on in the Share tab's embed code, or add \"viewSwitch\": true to the config",
+      "Opening a share link shows its design without saving it, so the homepage keeps your own design until you edit the link's",
+    ],
+  },
+  {
+    label: "Claude directory and calmer Glitch",
+    date: "11 October 2026",
+    items: [
+      "The Claude app adds Globestudio in one click from Claude's connector directory, now the first step on the MCP tab and /integrations",
+      "Glitch and Bad TV flash less, under the accessibility limit of three flashes a second",
+    ],
+  },
+  {
     label: "Evenly spaced globe",
     date: "10 October 2026",
     items: [

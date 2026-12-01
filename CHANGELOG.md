@@ -8,6 +8,103 @@ All notable changes to Globestudio are tracked here. Format follows
 
 Nothing yet.
 
+## [1.5.0] - 2026-12-01
+
+Embeds can carry the studio's Globe and Map switch, and opening a share
+link no longer replaces the design saved in your browser. The world map
+goes all the way round, so New Zealand, Fiji, Tonga and Samoa show. The
+Claude app adds the MCP server from Claude's connector directory and
+ChatGPT from the Globestudio plugin, and the server answers clients on MCP
+2026-07-28 on their first request. A globe whose WebGL context is lost is
+built again without a reload, Glitch and Bad TV stay under WCAG's flash
+limit, and inside the Figma plugin Insert puts an image on the canvas in
+two taps.
+
+`@globestudio/mcp` is 0.3.0 on npm and the MCP registry. 0.2.5 kept the
+Globe and Map switch in share links, the registry entry gained the site's
+icons as 0.2.6, and 0.3.0 runs on the v2 server SDK, speaks MCP
+2026-07-28 and needs Node 20 or newer. The hosted server at
+globestudio.app/mcp runs the same code. `@globestudio/react` and
+`@globestudio/element` stay at 0.2.0, since the switch is a config key
+they pass on as they are. The agent skill's config reference lists the
+new key; the skill and its Claude Code plugin stay at 1.1.4 and the
+OpenAI plugin at 1.2.3. The Figma plugin loads the studio from the site,
+so it needs no new version.
+
+### Added
+
+- A Globe and Map switch for embeds. `"viewSwitch": true` in the config
+  gives the embed two icon buttons, Map view and Globe view, in its top
+  right corner, and pressing one runs the studio's 1.7 s morph. It starts
+  on the view the address or the config names, takes the light palette
+  with `theme=light`, and stays out of the Figma plugin and of static
+  embeds. It is off by default, so no embed changes. The Share tab's embed
+  code has a toggle that adds it to the iframe, React and web component
+  snippets.
+- The MCP tab and /integrations send the Claude app to Claude's connector
+  directory first, which adds Globestudio in one click, and keep the
+  custom connector URL as the fallback. ChatGPT joins the MCP tab's
+  clients with an Open in ChatGPT link to the Globestudio plugin, which
+  OpenAI approved on 22 October.
+- The MCP server answers clients on MCP 2026-07-28 (Claude, Copilot CLI,
+  VS Code) on their first request. They used to get a 400 and retry the
+  2025 way, about 3% of /mcp requests. 2025 clients connect as before.
+- Analytics count Export dialog opens, copies (Copy as vectors, Copy SVG,
+  Copy image) and code copied on the MCP and Skill tabs. Every value is a
+  fixed name, each event keeps to two properties, and /privacy lists them.
+- Each item in the changelog feed links to its own section of /changelog,
+  and every sitemap URL carries a lastmod.
+- /integrations links Globestudio's listing on Serverdex, an MCP
+  directory, from the MCP card.
+
+### Changed
+
+- Opening a share link or a look's page shows its design without saving
+  it in the browser, and the first edit saves the whole design, link and
+  all. Before, one click on a link left globestudio.app opening on that
+  design for good, in place of the visitor's own. `?c=` stays in the
+  address until that first edit, so a reload opens the link again.
+- Inside the Figma plugin the top button reads Insert, and the dialog,
+  titled Insert, opens straight on Image at the crop for the view, so an
+  image lands on the canvas in two taps instead of three. SVG is behind
+  Back. The About panel asks for a like on Figma Community and opens site
+  links in a new window, where they used to replace the studio until the
+  plugin was closed.
+- The Figma plugin counts inserts with one empty request per insert to
+  `/api/plugin-insert`, which answers 204 and stores nothing. The plugin
+  still loads no analytics, and Do Not Track, Global Privacy Control and
+  the opt-out key stop the count.
+- Every page's structured data takes its `softwareVersion` from
+  package.json. It said 1.0 from May on.
+
+### Fixed
+
+- The world map goes all the way round, so New Zealand, Fiji, Tonga and
+  Samoa show on the flat map and the globe. The old frame stopped at
+  168° E. At Density 65 New Zealand has 6 dots, where it had 1, and the
+  world at Density 40 has 1,399 flat dots and 1,430 on the globe.
+- Glitch and Bad TV stay under WCAG 2.3.1's three flashes a second.
+  Glitch's bands re-rolled every frame, 6 to 11.5 flashes a second; they
+  now re-roll one to three times a second with the motion slider, at any
+  frame rate. Bad TV's rows sway a third slower.
+- When the browser drops the globe's WebGL context, the globe is built
+  again on a new canvas without a reload, design and all, and with no
+  restore in 5 s it is built once more in low power mode. About 2% of
+  visitors lost the context in the week of 9 November, and most got the
+  error card. When the browser has turned WebGL off for the site, the
+  fallback page's first tip says to quit and reopen the browser.
+- The Export dialog's pills (aspect, quality, FPS, duration) tell screen
+  readers which one is picked, and each row is named as a group.
+- PNG and video export events send two properties like the other
+  formats, the most Vercel's plan keeps.
+
+### Security
+
+- The MCP server moves to zod 4, since zod 3 could use up memory
+  validating an oversized list, and lockfile updates patch the MCP SDK,
+  body-parser, hono, @hono/node-server, fast-uri, ip-address, undici and
+  vite. The unused satori devDependency is gone.
+
 ## [1.4.0] - 2026-10-10
 
 The globe spaces its dots evenly over the sphere, so they no longer crowd
@@ -843,7 +940,8 @@ inferred, since earlier work didn't carry version tags.
 Releases are tagged on GitHub starting with `v1.0.0`. New work goes under
 Unreleased until the next tag.
 
-[Unreleased]: https://github.com/alevizio/globestudio/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/alevizio/globestudio/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/alevizio/globestudio/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/alevizio/globestudio/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alevizio/globestudio/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/alevizio/globestudio/compare/v1.1.0...v1.2.0

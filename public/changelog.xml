@@ -6,7 +6,60 @@
     <atom:link href="https://globestudio.app/changelog.xml" rel="self" type="application/rss+xml" />
     <description>Recent shipped work in Globestudio: new presets, polish, infrastructure, and first-visit experience.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 10 Oct 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Insert in Figma</title>
+      <link>https://globestudio.app/changelog#insert-in-figma</link>
+      <guid isPermaLink="false">https://globestudio.app/changelog#insert-in-figma</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul>
+  <li>Inside the Figma plugin the top button reads Insert and opens straight on Image, so a design lands on the canvas in two taps</li>
+  <li>The plugin&apos;s About panel opens site links in a new window instead of replacing the studio, and asks for a like on Figma Community</li>
+  <li>The Export dialog&apos;s pills tell screen readers which aspect, quality, frame rate and length is picked</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Globe recovery and MCP 2026</title>
+      <link>https://globestudio.app/changelog#globe-recovery-and-mcp-2026</link>
+      <guid isPermaLink="false">https://globestudio.app/changelog#globe-recovery-and-mcp-2026</guid>
+      <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul>
+  <li>When the browser drops the globe&apos;s WebGL context, the globe comes back by itself with your design, where it used to show an error card</li>
+  <li>If the browser has turned WebGL off for the site, the fallback page says to quit and reopen the browser</li>
+  <li>The MCP server answers clients on the newest MCP version, like Claude, Copilot CLI and VS Code, on their first request, and @globestudio/mcp 0.3.0 is on npm</li>
+  <li>Security updates for the MCP server and the build tools</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>ChatGPT plugin and New Zealand</title>
+      <link>https://globestudio.app/changelog#chatgpt-plugin-and-new-zealand</link>
+      <guid isPermaLink="false">https://globestudio.app/changelog#chatgpt-plugin-and-new-zealand</guid>
+      <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul>
+  <li>Globestudio is a ChatGPT plugin: Open in ChatGPT on the MCP tab or /integrations, then Install plugin</li>
+  <li>The world map goes all the way round, so New Zealand, Fiji, Tonga and Samoa show on the flat map and the globe</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Globe and Map switch for embeds</title>
+      <link>https://globestudio.app/changelog#globe-and-map-switch-for-embeds</link>
+      <guid isPermaLink="false">https://globestudio.app/changelog#globe-and-map-switch-for-embeds</guid>
+      <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul>
+  <li>Embeds can show the studio&apos;s Globe and Map switch: turn it on in the Share tab&apos;s embed code, or add &quot;viewSwitch&quot;: true to the config</li>
+  <li>Opening a share link shows its design without saving it, so the homepage keeps your own design until you edit the link&apos;s</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Claude directory and calmer Glitch</title>
+      <link>https://globestudio.app/changelog#claude-directory-and-calmer-glitch</link>
+      <guid isPermaLink="false">https://globestudio.app/changelog#claude-directory-and-calmer-glitch</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul>
+  <li>The Claude app adds Globestudio in one click from Claude&apos;s connector directory, now the first step on the MCP tab and /integrations</li>
+  <li>Glitch and Bad TV flash less, under the accessibility limit of three flashes a second</li>
+</ul>]]></description>
+    </item>
     <item>
       <title>Evenly spaced globe</title>
       <link>https://globestudio.app/changelog#evenly-spaced-globe</link>

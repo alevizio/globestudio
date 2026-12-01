@@ -60,13 +60,13 @@ export const sitemapEntries = () => [
   },
   {
     loc: `${SITE_URL}/docs`,
-    lastmod: "2026-10-06",
+    lastmod: "2026-10-18",
     changefreq: "monthly",
     priority: "0.7",
   },
   {
     loc: `${SITE_URL}/integrations`,
-    lastmod: "2026-10-06",
+    lastmod: "2026-12-01",
     changefreq: "monthly",
     priority: "0.7",
   },
@@ -103,7 +103,7 @@ export const sitemapEntries = () => [
   {
     // The privacy page gives no Last updated date.
     loc: `${SITE_URL}/privacy`,
-    lastmod: "2026-10-06",
+    lastmod: "2026-11-30",
     changefreq: "yearly",
     priority: "0.3",
   },
