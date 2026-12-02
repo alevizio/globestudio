@@ -14,6 +14,11 @@ const expectNoSeriousAxeViolations = async (page) => {
   expect(violations).toEqual([]);
 };
 
+// An insert renders the design again at export size: about a second on a
+// GPU, up to a minute or more in CI's software GL (the PNG insert test ran
+// 1.2 and 1.7 min on GitHub), so a flat 60 s wait failed now and then.
+const INSERT_TIMEOUT = process.env.CI ? 150_000 : 60_000;
+
 // A share link the way the studio's Share tab writes one, on a look.
 const shareLink = (config, path = "/") =>
   `https://globestudio.app${path}?c=${encodeURIComponent(JSON.stringify({ v: 2, ...config }))}`;
@@ -61,12 +66,12 @@ test.describe("studio inside the Figma plugin", () => {
     await dialog.getByRole("tab", { name: "Image" }).click();
 
     await dialog.getByRole("button", { name: "Insert into Figma" }).click();
-    await expect.poll(() => page.evaluate(() => window.__inserts.length), { timeout: 60_000 }).toBe(1);
+    await expect.poll(() => page.evaluate(() => window.__inserts.length), { timeout: INSERT_TIMEOUT }).toBe(1);
     const [png] = await page.evaluate(() => window.__inserts);
     expect(png.bytes).toBeGreaterThan(1000);
     expect(png.width).toBe(png.height);
     // The scan comes after the insert: run before it, it held the CPU the
-    // capture needed, and on CI's software GL the insert passed the 60 s wait.
+    // capture needed, and on CI's software GL the insert missed its wait.
     await expectNoSeriousAxeViolations(page);
   });
 
@@ -90,7 +95,7 @@ test.describe("studio inside the Figma plugin", () => {
     await dialog.getByRole("button", { name: "Back to Insert" }).click();
     await dialog.getByRole("tab", { name: "SVG" }).click();
     await dialog.getByRole("button", { name: "Insert vectors into Figma" }).click();
-    await expect.poll(() => page.evaluate(() => window.__inserts.length), { timeout: 60_000 }).toBe(1);
+    await expect.poll(() => page.evaluate(() => window.__inserts.length), { timeout: INSERT_TIMEOUT }).toBe(1);
     const [svg] = await page.evaluate(() => window.__inserts);
     expect(svg.dots).toBeGreaterThan(100);
   });
@@ -191,6 +196,6 @@ test.describe("pasting a share link into the Figma plugin", () => {
     await expect.poll(() => toasts(page)).toEqual(["⌘VLoaded the design from your link"]);
     await page.getByRole("button", { name: "Insert into Figma" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Insert into Figma" }).click();
-    await expect.poll(() => page.evaluate(() => window.__inserts), { timeout: 60_000 }).toEqual(["Globestudio · Risograph"]);
+    await expect.poll(() => page.evaluate(() => window.__inserts), { timeout: INSERT_TIMEOUT }).toEqual(["Globestudio · Risograph"]);
   });
 });
