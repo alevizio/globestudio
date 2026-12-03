@@ -16,6 +16,13 @@ import { SectionHeading } from "./ui/section-heading.jsx";
 
 const ENTRIES = [
   {
+    label: "cobe 2.1 comparison",
+    date: "2 December 2026",
+    items: [
+      "The cobe comparison page now covers cobe 2.1, which unrolls its globe into a flat map, labels markers with DOM elements and weighs about 6 KB",
+    ],
+  },
+  {
     label: "Insert in Figma",
     date: "30 November 2026",
     items: [

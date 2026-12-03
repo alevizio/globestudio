@@ -6,7 +6,9 @@ All notable changes to Globestudio are tracked here. Format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- /compare/cobe is up to date with cobe 2.1, released 2 December 2026. cobe 2.1 unrolls its globe into a flat equirectangular map, cobe 2 labels markers with DOM elements through CSS anchors, and it weighs about 6 KB. The page used to call it globe only at about 5 KB.
 
 ## [1.5.0] - 2026-12-01
 

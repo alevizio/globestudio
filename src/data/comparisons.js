@@ -13,18 +13,18 @@ export const comparisons = {
       "cobe is a tiny code-only WebGL globe library. Globestudio is a free no-code studio that exports PNG, SVG, GLB, WebM, MP4, GIF, JSON or an embed.",
     tagline: "A no-code studio with exports vs. a tiny code-only library.",
     summary:
-      "cobe is an excellent ~5 KB, zero-dependency WebGL globe you wire up in JavaScript; it powers the Vercel globe. Globestudio is a no-code generator where you design the look in the browser and export it (PNG/SVG/GLB/WebM/MP4/GIF, a JSON config or an embed), with a React component, iframe embed, a Figma plugin, WordPress via a Custom HTML embed, and an MCP server when you do want code. cobe renders a live canvas in your app; Globestudio also exports files.",
+      "cobe is an excellent ~6 KB, zero-dependency WebGL globe you wire up in JavaScript; it powers the Vercel globe, and since 2.1 it can unroll into a flat map. Globestudio is a no-code generator where you design the look in the browser and export it (PNG/SVG/GLB/WebM/MP4/GIF, a JSON config or an embed), with a React component, iframe embed, a Figma plugin, WordPress via a Custom HTML embed, and an MCP server when you do want code. cobe renders a live canvas in your app; Globestudio also exports files.",
     rows: [
       { dimension: "How you use it", globestudio: "No-code browser studio + optional components", them: "Write JavaScript / React" },
       { dimension: "Output", globestudio: "PNG, SVG, GLB, WebM, MP4, GIF, JSON config, embed, live component", them: "A live canvas in your app" },
-      { dimension: "Flat 2D maps", globestudio: "Yes: 5 flat projections for solid maps; dotted maps use Mercator", them: "Globe only" },
+      { dimension: "Flat 2D maps", globestudio: "Yes: 5 flat projections for solid maps; dotted maps use Mercator", them: "Since 2.1: the globe unrolls into one equirectangular map" },
       { dimension: "Looks / shaders", globestudio: "Many preset looks + shader effects", them: "One aesthetic, JS-tuned" },
-      { dimension: "Data binding", globestudio: "Markers by lat/lng or country code + arcs", them: "Markers/arcs via code" },
-      { dimension: "Bundle weight", globestudio: "Heavier (Three.js), as an embed or component", them: "~5 KB" },
+      { dimension: "Data binding", globestudio: "Markers by lat/lng or country code + arcs", them: "Markers, arcs and DOM labels (CSS anchors) via code" },
+      { dimension: "Bundle weight", globestudio: "Heavier (Three.js), as an embed or component", them: "~6 KB" },
       { dimension: "License / price", globestudio: "MIT, free, no signup", them: "MIT, free" },
     ],
     whenThem:
-      "Reach for cobe when you're a developer who wants the smallest possible dependency, you only need the globe (no flat maps, no export), and you're happy tuning it in code. It's the lightest way to put the globe in a React app.",
+      "Reach for cobe when you're a developer who wants the smallest possible dependency, you need a live globe or its flat map in your app but no exported files, and you're happy tuning it in code. It's the lightest way to put the globe in a React app.",
     faq: [
       {
         q: "Is Globestudio a cobe alternative?",

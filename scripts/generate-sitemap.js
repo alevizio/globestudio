@@ -84,7 +84,8 @@ export const sitemapEntries = () => [
   },
   ...comparisonSlugs.map((slug) => ({
     loc: `${SITE_URL}/compare/${slug}`,
-    lastmod: "2026-10-06",
+    // cobe's page was brought up to cobe 2.1 (flat map, ~6 KB).
+    lastmod: slug === "cobe" ? "2026-12-02" : "2026-10-06",
     changefreq: "monthly",
     priority: "0.7",
   })),

@@ -6,7 +6,16 @@
     <atom:link href="https://globestudio.app/changelog.xml" rel="self" type="application/rss+xml" />
     <description>Recent shipped work in Globestudio: new presets, polish, infrastructure, and first-visit experience.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>cobe 2.1 comparison</title>
+      <link>https://globestudio.app/changelog#cobe-2-1-comparison</link>
+      <guid isPermaLink="false">https://globestudio.app/changelog#cobe-2.1-comparison</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul>
+  <li>The cobe comparison page now covers cobe 2.1, which unrolls its globe into a flat map, labels markers with DOM elements and weighs about 6 KB</li>
+</ul>]]></description>
+    </item>
     <item>
       <title>Insert in Figma</title>
       <link>https://globestudio.app/changelog#insert-in-figma</link>
